@@ -1,13 +1,27 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const Task=()=>{
+  const [groups,setgroups]=useState([])
     const nav=useNavigate();
-    const view=()=>{
-        nav('/staffdash/stfview');
+    const view=(id)=>{
+      console.log(id);
+        nav(`/staffdash/stfview/${id}`);
     }
     const delstd=()=>{
 
     } 
+     const getapi=async ()=>{
+            const api= await axios.get('http://localhost:8082/api/groups/getgroup');
+        const values=await api.data;
+        setgroups(values);
+        }
+    useEffect(()=>{
+                setTimeout(getapi,2000);
+        },[])
+
+    
     return(
         <>
       <style>{`
@@ -100,11 +114,27 @@ const Task=()=>{
           }
         }
       `}</style>
-        <div className="card">
-            <h3>new task</h3>
-            <button onClick={view}>view</button>
+      <div>
+          
+        {groups.map((e,index)=>(
+          <div className="card" key ={index}>
+          <h2>{e.groupName}</h2>
+          <h3> {e.grpdesc}</h3> 
+            <button onClick={()=>view(e.groupId)}>view</button>
             <button onClick={delstd}>delete</button>
         </div>
+        ))}
+        {/* <div className="card">
+          <h2>{e.grpname}</h2>
+          <h3> {e.grpdesc}</h3> 
+            <button onClick={view}>view</button>
+            <button onClick={delstd}>delete</button>
+        </div> */}
+        </div>
+        <div>
+          <button onClick={()=>nav('/staffdash/creategroup')}> New Group</button>
+        </div>
+        
         
         </>
     );

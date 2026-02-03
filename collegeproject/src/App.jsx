@@ -7,6 +7,7 @@ import Task from "./Task";
 import Analysis from "./Analysis";
 import QuizPortal from "./QuizPortal";
 import Stfview from "./Stfview";
+import Creategroup from "./Creategroup";
 function App(){
 
   const route=createBrowserRouter([
@@ -32,7 +33,8 @@ function App(){
           {path:'task',element:<Task/>},
           {path:'analysis',element:<Analysis/>},
           {path:'quiz', element:<QuizPortal/>},
-          {path:'stfview',element:<Stfview/>}
+          {path:'stfview/:id',element:<Stfview/>},
+          {path:'creategroup',element:<Creategroup/>}
       ]
     }
 
